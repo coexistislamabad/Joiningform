@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Co-Exist Islamabad - Volunteer Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5e6d3 0%, #e8d4b8 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d5016 0%, #3d6b1f 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 15px;
+            opacity: 0.95;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .header .hashtag {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 6px;
+        }
+
+        .progress-fill {
+            background: #4caf50;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .suggestions-box {
+            background: #fffbf0;
+            border: 2px solid #f0e6d2;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px;
+        }
+
+        .suggestions-box h3 {
+            color: #c17817;
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .suggestions-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .suggestions-box li {
+            padding: 6px 0;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .suggestions-box li strong {
+            color: #333;
+        }
+
+        .form-content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 45px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section-icon {
+            font-size: 22px;
+            margin-right: 12px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d5016;
+            flex: 1;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-label .required {
+            color: #d32f2f;
+            margin-left: 2px;
+        }
+
+        .form-helper {
+            display: block;
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            border: 1.5px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .checkbox-item:hover,
+        .radio-item:hover {
+            border-color: #4caf50;
+            background: #f9fff9;
+        }
+
+        .checkbox-item input,
+        .radio-item input {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label,
+        .radio-item label {
+            cursor: pointer;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .checkbox-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .checkbox-card {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .checkbox-card:hover {
+            border-color: #4caf50;
+            background: #f9fff9;
+        }
+
+        .checkbox-card input {
+            margin-top: 3px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .checkbox-card-content {
+            flex: 1;
+        }
+
+        .checkbox-card-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .checkbox-card-desc {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .scale-rating {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .scale-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .scale-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .scale-option label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .scale-label {
+            font-size: 11px;
+            color: #888;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .scale-label-left {
+            text-align: left;
+        }
+
+        .scale-label-right {
+            text-align: right;
+        }
+
+        .submit-section {
+            background: linear-gradient(135deg, #2d5016 0%, #3d6b1f 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .submit-section h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .submit-section p {
+            font-size: 14px;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .submit-btn {
+            background: white;
+            color: #2d5016;
+            border: none;
+            padding: 15px 50px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .consent-text {
+            font-size: 12px;
+            margin-top: 20px;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer {
+            background: #f8f8f8;
+            padding: 25px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .footer .hashtag {
+            color: #2d5016;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* ===== THANK YOU PAGE ===== */
+        .thank-you-page {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .thank-you-page.active {
+            display: block;
+            animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .thank-you-header {
+            background: linear-gradient(135deg, #2d5016 0%, #3d6b1f 50%, #4a8528 100%);
+            color: white;
+            padding: 60px 30px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .thank-you-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.08) 0%, transparent 70%);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-30%) translateY(-30%); }
+            50% { transform: translateX(30%) translateY(30%); }
+        }
+
+        .checkmark-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .checkmark-svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        .checkmark-svg path {
+            fill: none;
+            stroke: white;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 60;
+            stroke-dashoffset: 60;
+            animation: drawCheck 0.6s ease 0.8s forwards;
+        }
+
+        @keyframes drawCheck {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .thank-you-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+
+        .thank-you-header .volunteer-name {
+            font-size: 20px;
+            opacity: 0.95;
+            font-weight: 400;
+            margin-bottom: 8px;
+            animation: fadeInUp 0.6s ease 0.5s both;
+        }
+
+        .thank-you-header .subtitle {
+            font-size: 15px;
+            opacity: 0.85;
+            line-height: 1.7;
+            max-width: 500px;
+            margin: 0 auto;
+            animation: fadeInUp 0.6s ease 0.6s both;
+        }
+
+        .thank-you-body {
+            padding: 40px 30px;
+        }
+
+        .what-next {
+            margin-bottom: 35px;
+        }
+
+        .what-next h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d5016;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 35px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: linear-gradient(to bottom, #4caf50, #a5d6a7);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 28px;
+            opacity: 0;
+            animation: slideInLeft 0.5s ease forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.8s; }
+        .timeline-item:nth-child(2) { animation-delay: 1.0s; }
+        .timeline-item:nth-child(3) { animation-delay: 1.2s; }
+        .timeline-item:nth-child(4) { animation-delay: 1.4s; }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -29px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4caf50;
+            border: 3px solid #e8f5e9;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .timeline-item p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .share-card {
+            background: linear-gradient(135deg, #f0faf0 0%, #e8f5e9 100%);
+            border: 1.5px solid #c8e6c9;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.6s ease 1.6s both;
+        }
+
+        .share-card h3 {
+            font-size: 16px;
+            color: #2d5016;
+            margin-bottom: 8px;
+        }
+
+        .share-card p {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 18px;
+        }
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .share-btn.whatsapp {
+            background: #25d366;
+        }
+
+        .share-btn.instagram {
+            background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+        }
+
+        .share-btn.copy-link {
+            background: #555;
+        }
+
+        .back-home-btn {
+            display: block;
+            width: fit-content;
+            margin: 0 auto;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #2d5016 0%, #3d6b1f 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            animation: fadeInUp 0.6s ease 1.8s both;
+        }
+
+        .back-home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(45, 80, 22, 0.3);
+        }
+
+        /* Floating particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 20px;
+            animation: float 3s ease-in forwards;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) rotate(360deg) scale(0.3);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .scale-rating {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .container {
+                border-radius: 0;
+            }
+
+            body {
+                padding: 0;
+            }
+
+            .thank-you-header {
+                padding: 40px 20px 35px;
+            }
+
+            .thank-you-header h1 {
+                font-size: 26px;
+            }
+
+            .thank-you-body {
+                padding: 30px 20px;
+            }
+
+            .share-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .share-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Co-Exist Islamabad</h1>
+            <p>Join our volunteer family and help us build a kinder, more<br>compassionate city for every living being.</p>
+            <div class="hashtag">#CoExistIslamabad</div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="suggestions-box">
+            <h3>✨ Suggested Additions for You to Review</h3>
+            <ul>
+                <li><strong>Emergency availability</strong> — Can you respond to urgent rescue calls outside regular hours?</li>
+                <li><strong>Languages spoken</strong> — Urdu, English, Punjabi etc. (helps with community outreach)</li>
+                <li><strong>Profession / Student field</strong> — Vet students, lawyers, media professionals are especially valuable</li>
+                <li><strong>Social media handles</strong> — For volunteers joining the awareness team</li>
+                <li><strong>How did you hear about us?</strong> — Tracks your outreach channels</li>
+                <li><strong>Emergency contact</strong> — Important for field volunteers</li>
+                <li><strong>Commitment level</strong> — Hours per week they can realistically offer</li>
+            </ul>
+        </div>
+
+        <form id="volunteerForm">
+            <div class="form-content">
+                
+                <!-- PERSONAL INFORMATION -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-icon">👤</span>
+                        <h2 class="section-title">PERSONAL INFORMATION</h2>
+                    </div>
+                    <p class="section-subtitle">Tell us a little about yourself so we can get in touch.</p>
+
+                    <div class="form-group">
+                        <label class="form-label">Full Name <span class="required">*</span></label>
+                        <span class="form-helper">e.g. Ayesha Khan</span>
+                        <input type="text" name="fullName" class="form-input" placeholder="e.g. Ayesha Khan" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address <span class="required">*</span></label>
+                        <span class="form-helper">We'll send your confirmation and updates here</span>
+                        <input type="email" name="email" class="form-input" placeholder="yourname@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">WhatsApp / Contact Number <span class="required">*</span></label>
+                        <input type="tel" name="phone" class="form-input" placeholder="+92 300 0000000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">City / Area / Sector <span class="required">*</span></label>
+                        <span class="form-helper">Your neighbourhood or sector</span>
+                        <input type="text" name="city" class="form-input" placeholder="e.g. F-7, G-10, Bahria Town, Rawalpindi" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Age <span class="required">*</span></label>
+                            <select name="age" class="form-select" required>
+                                <option value="">Select range</option>
+                                <option value="under18">Under 18</option>
+                                <option value="18-25">18-25</option>
+                                <option value="26-35">26-35</option>
+                                <option value="36-45">36-45</option>
+                                <option value="46-55">46-55</option>
+                                <option value="56+">56+</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Gender</label>
+                            <select name="gender" class="form-select">
+                                <option value="">Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                                <option value="prefer-not">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AVAILABILITY -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-icon">📅</span>
+                        <h2 class="section-title">AVAILABILITY</h2>
+                    </div>
+                    <p class="section-subtitle">Let us know when you're free so we can match you with the right activities.</p>
+
+                    <div class="form-group">
+                        <label class="form-label">Which days are you generally available? <span class="required">*</span></label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="days" value="Mon" id="mon">
+                                <label for="mon">Mon</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="days" value="Tue" id="tue">
+                                <label for="tue">Tue</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="days" value="Wed" id="wed">
+                                <label for="wed">Wed</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="days" value="Thu" id="thu">
+                                <label for="thu">Thu</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="days" value="Fri" id="fri">
+                                <label for="fri">Fri</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="days" value="Sat" id="sat">
+                                <label for="sat">Sat</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="days" value="Sun" id="sun">
+                                <label for="sun">Sun</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Preferred time of day <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" name="timeOfDay" value="Morning" id="morning" required>
+                                <label for="morning">🌅 Morning</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="timeOfDay" value="Afternoon" id="afternoon">
+                                <label for="afternoon">☀️ Afternoon</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="timeOfDay" value="Evening" id="evening">
+                                <label for="evening">🌙 Evening</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="timeOfDay" value="Flexible" id="flexible">
+                                <label for="flexible">⚡ Flexible</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">How many hours per week can you commit? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" name="hoursPerWeek" value="1-3" id="hours1" required>
+                                <label for="hours1">1–3 hrs</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="hoursPerWeek" value="4-6" id="hours2">
+                                <label for="hours2">4–6 hrs</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="hoursPerWeek" value="7-10" id="hours3">
+                                <label for="hours3">7–10 hrs</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="hoursPerWeek" value="10+" id="hours4">
+                                <label for="hours4">10+ hrs</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Can you respond to urgent rescue calls outside regular hours?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" name="urgentCalls" value="Yes" id="urgentYes">
+                                <label for="urgentYes">Yes</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="urgentCalls" value="Occasionally" id="urgentOccasionally">
+                                <label for="urgentOccasionally">Occasionally</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="urgentCalls" value="No" id="urgentNo">
+                                <label for="urgentNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOW WOULD YOU LIKE TO HELP -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-icon">🦴</span>
+                        <h2 class="section-title">HOW WOULD YOU LIKE TO HELP?</h2>
+                    </div>
+                    <p class="section-subtitle">Select all that apply. You can do more than one!</p>
+
+                    <div class="checkbox-list">
+                        <div class="checkbox-card">
+                            <input type="checkbox" name="helpType" value="Field Work" id="field">
+                            <div class="checkbox-card-content">
+                                <div class="checkbox-card-title">🏃 Field Work</div>
+                                <div class="checkbox-card-desc">Rescue, feeding, shelter visits</div>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-card">
+                            <input type="checkbox" name="helpType" value="Social Media" id="social">
+                            <div class="checkbox-card-content">
+                                <div class="checkbox-card-title">📱 Social Media & Awareness</div>
+                                <div class="checkbox-card-desc">Content, posts, campaigns</div>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-card">
+                            <input type="checkbox" name="helpType" value="Fundraising" id="fundraising">
+                            <div class="checkbox-card-content">
+                                <div class="checkbox-card-title">💰 Fundraising</div>
+                                <div class="checkbox-card-desc">Campaigns, donor outreach</div>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-card">
+                            <input type="checkbox" name="helpType" value="Reporting" id="reporting">
+                            <div class="checkbox-card-content">
+                                <div class="checkbox-card-title">📋 Reporting Cruelty Cases</div>
+                                <div class="checkbox-card-desc">Document & escalate abuse</div>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-card">
+                            <input type="checkbox" name="helpType" value="Administrative" id="admin">
+                            <div class="checkbox-card-content">
+                                <div class="checkbox-card-title">📊 Administrative Support</div>
+                                <div class="checkbox-card-desc">Data, coordination, follow-ups</div>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-card">
+                            <input type="checkbox" name="helpType" value="Event" id="event">
+                            <div class="checkbox-card-content">
+                                <div class="checkbox-card-title">🎪 Event Volunteering</div>
+                                <div class="checkbox-card-desc">Setup, hosting, logistics</div>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-card">
+                            <input type="checkbox" name="helpType" value="Foster" id="foster">
+                            <div class="checkbox-card-content">
+                                <div class="checkbox-card-title">🏠 Foster / Adoption Support</div>
+                                <div class="checkbox-card-desc">Temporarily house animals</div>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-card">
+                            <input type="checkbox" name="helpType" value="Education" id="education">
+                            <div class="checkbox-card-content">
+                                <div class="checkbox-card-title">🎓 School & Community Education</div>
+                                <div class="checkbox-card-desc">Awareness sessions for kids</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- A LITTLE MORE ABOUT YOU -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-icon">✨</span>
+                        <h2 class="section-title">A LITTLE MORE ABOUT YOU</h2>
+                    </div>
+                    <p class="section-subtitle">Help us understand your background and what you bring to the team.</p>
+
+                    <div class="form-group">
+                        <label class="form-label">Do you have prior experience with animals or volunteering? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" name="experience" value="Yes" id="expYes" required>
+                                <label for="expYes">Yes</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="experience" value="No" id="expNo">
+                                <label for="expNo">No, but eager to learn!</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Special Skills or Expertise</label>
+                        <span class="form-helper">e.g. photography, graphic design, veterinary, legal, Urdu writing, Reels editing...</span>
+                        <textarea name="skills" class="form-textarea" placeholder="Share any skills that might be useful..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Languages you speak fluently</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="languages" value="Urdu" id="urdu">
+                                <label for="urdu">🇵🇰 Urdu</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="languages" value="English" id="english">
+                                <label for="english">🇬🇧 English</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="languages" value="Punjabi" id="punjabi">
+                                <label for="punjabi">Punjabi</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="languages" value="Pashto" id="pashto">
+                                <label for="pashto">Pashto</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="languages" value="Other" id="langOther">
+                                <label for="langOther">Other</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Do you have your own transport? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" name="transport" value="Car" id="car" required>
+                                <label for="car">🚗 Yes, car</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="transport" value="Bike" id="bike">
+                                <label for="bike">🏍️ Yes, bike</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="transport" value="Rideshare" id="rideshare">
+                                <label for="rideshare">🚕 Ride-share</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="transport" value="No" id="noTransport">
+                                <label for="noTransport">No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Why would you like to volunteer with Co-Exist Islamabad? <span class="required">*</span></label>
+                        <span class="form-helper">No right or wrong answer — just tell us what moves you</span>
+                        <textarea name="motivation" class="form-textarea" placeholder="What made you take this step?" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">How did you hear about us?</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="source" value="Instagram" id="instagram">
+                                <label for="instagram">📷 Instagram</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="source" value="Facebook" id="facebook">
+                                <label for="facebook">💙 Facebook</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="source" value="WhatsApp" id="whatsapp">
+                                <label for="whatsapp">💚 WhatsApp</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="source" value="Friend" id="friend">
+                                <label for="friend">👥 A friend</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="source" value="Event" id="sourceEvent">
+                                <label for="sourceEvent">🎪 An event</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="source" value="CDA" id="cda">
+                                <label for="cda">📰 CDA / News</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="source" value="Other" id="sourceOther">
+                                <label for="sourceOther">Other</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">On a scale of 1–5, how passionate are you about animal welfare?</label>
+                        <div class="scale-rating">
+                            <div class="scale-option">
+                                <input type="radio" name="passion" value="1" id="passion1">
+                                <label for="passion1">1</label>
+                            </div>
+                            <div class="scale-option">
+                                <input type="radio" name="passion" value="2" id="passion2">
+                                <label for="passion2">2</label>
+                            </div>
+                            <div class="scale-option">
+                                <input type="radio" name="passion" value="3" id="passion3">
+                                <label for="passion3">3</label>
+                            </div>
+                            <div class="scale-option">
+                                <input type="radio" name="passion" value="4" id="passion4">
+                                <label for="passion4">4</label>
+                            </div>
+                            <div class="scale-option">
+                                <input type="radio" name="passion" value="5" id="passion5">
+                                <label for="passion5">5</label>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                            <span class="scale-label scale-label-left">Just starting out</span>
+                            <span class="scale-label scale-label-right">It's my calling</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMERGENCY CONTACT -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-icon">🚨</span>
+                        <h2 class="section-title">EMERGENCY CONTACT</h2>
+                    </div>
+                    <p class="section-subtitle">Required for field volunteers. Kept confidential and only used in emergencies.</p>
+
+                    <div class="form-group">
+                        <label class="form-label">Emergency Contact Name</label>
+                        <input type="text" name="emergencyName" class="form-input" placeholder="Full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Emergency Contact Number</label>
+                        <input type="tel" name="emergencyPhone" class="form-input" placeholder="+92 300 0000000">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="submit-section">
+                <h3>Ready to make a difference?</h3>
+                <p>Together, we can create a kinder world for all living beings.</p>
+                <button type="submit" class="submit-btn">Submit Registration 🌱</button>
+                <p class="consent-text">
+                    By submitting, you agree to be contacted by Co-Exist Islamabad via WhatsApp or email.<br>
+                    Your information will never be shared with third parties.
+                </p>
+            </div>
+        </form>
+
+        <div class="footer" id="mainFooter">
+            <p>Co-Exist Islamabad — Animal Welfare & Coexistence Initiative</p>
+            <p>In partnership with CDA · SDPCC · Islamabad</p>
+            <p class="hashtag">#CoExistIslamabad</p>
+        </div>
+    </div>
+
+    <!-- THANK YOU PAGE -->
+    <div class="container thank-you-page" id="thankYouPage">
+        <div class="thank-you-header">
+            <div class="particles" id="particles"></div>
+            <div class="checkmark-circle">
+                <svg class="checkmark-svg" viewBox="0 0 40 40">
+                    <path d="M8 20 L17 29 L32 12" />
+                </svg>
+            </div>
+            <h1>Thank You! 🌱</h1>
+            <p class="volunteer-name" id="volunteerGreeting">Welcome aboard!</p>
+            <p class="subtitle">
+                Your registration has been received. You've just taken
+                the first step towards building a kinder Islamabad for
+                every living being.
+            </p>
+        </div>
+
+        <div class="thank-you-body">
+            <div class="what-next">
+                <h2>🗓️ What Happens Next?</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>Confirmation</h4>
+                        <p>We'll review your form and send a welcome message to your WhatsApp or email within 24–48 hours.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Team Matching</h4>
+                        <p>Based on your interests & availability, we'll assign you to a volunteer group or activity.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Orientation</h4>
+                        <p>You'll be invited to a brief orientation — online or in-person — to get you up to speed.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Your First Mission</h4>
+                        <p>Get ready to make a real impact! Whether it's a rescue, awareness drive, or event — we'll be with you.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="share-card">
+                <h3>💚 Spread the Word</h3>
+                <p>Know someone who'd love to volunteer? Share this form!</p>
+                <div class="share-buttons">
+                    <a class="share-btn whatsapp" href="https://wa.me/?text=I%20just%20signed%20up%20to%20volunteer%20with%20Co-Exist%20Islamabad!%20🌱%20Join%20me%20and%20help%20build%20a%20kinder%20city%20for%20all%20living%20beings.%20%23CoExistIslamabad" target="_blank">
+                        💬 WhatsApp
+                    </a>
+                    <button class="share-btn copy-link" onclick="copyFormLink()">
+                        📋 Copy Link
+                    </button>
+                </div>
+            </div>
+
+            <button class="back-home-btn" onclick="resetForm()">
+                ← Submit Another Response
+            </button>
+        </div>
+
+        <div class="footer">
+            <p>Co-Exist Islamabad — Animal Welfare & Coexistence Initiative</p>
+            <p>In partnership with CDA · SDPCC · Islamabad</p>
+            <p class="hashtag">#CoExistIslamabad</p>
+        </div>
+    </div>
+
+    <script>
+        // Progress bar update
+        const form = document.getElementById('volunteerForm');
+        const progressBar = document.getElementById('progressBar');
+        
+        form.addEventListener('input', updateProgress);
+        
+        function updateProgress() {
+            const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+            let filled = 0;
+            
+            inputs.forEach(input => {
+                if (input.type === 'checkbox' || input.type === 'radio') {
+                    const name = input.name;
+                    if (form.querySelector(`input[name="${name}"]:checked`)) {
+                        filled++;
+                    }
+                } else if (input.value.trim() !== '') {
+                    filled++;
+                }
+            });
+            
+            const progress = (filled / inputs.length) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        // ============================================================
+        // GOOGLE APPS SCRIPT URL — Paste your deployed URL below
+        // ============================================================
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw5nkpuDBkgDiHbr3C3iS5wvdTXBkRo5pT-BLEWrVkAIuSTUfFzFfleHN-d2DpGjr27/exec';
+
+        // Form submission handler
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // --- Loading State ---
+            const submitBtn = document.querySelector('.submit-btn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '⏳ Submitting...';
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
+
+            // --- Collect form data ---
+            const formData = new FormData(form);
+            const data = {};
+
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    if (Array.isArray(data[key])) {
+                        data[key].push(value);
+                    } else {
+                        data[key] = [data[key], value];
+                    }
+                } else {
+                    data[key] = value;
+                }
+            }
+
+            // --- Send to Google Sheets ---
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                // Success — show thank you page
+                const volunteerName = formData.get('fullName') || '';
+                showThankYouPage(volunteerName);
+                form.reset();
+                progressBar.style.width = '0%';
+
+            } catch (error) {
+                console.error('Submission error:', error);
+                alert('❌ Something went wrong.\nPlease try again or contact us directly.');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+            }
+        });
+
+        // ===== THANK YOU PAGE FUNCTIONS =====
+
+        function showThankYouPage(name) {
+            const formContainer = document.querySelector('.container:not(.thank-you-page)');
+            const thankYouPage = document.getElementById('thankYouPage');
+            const greeting = document.getElementById('volunteerGreeting');
+
+            // Personalize greeting
+            if (name && name.trim()) {
+                const firstName = name.trim().split(' ')[0];
+                greeting.textContent = `Welcome aboard, ${firstName}! 🎉`;
+            } else {
+                greeting.textContent = 'Welcome aboard! 🎉';
+            }
+
+            // Hide form, show thank you
+            formContainer.style.display = 'none';
+            thankYouPage.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Launch particles
+            createParticles();
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const emojis = ['🌱', '💚', '🐾', '✨', '🌿', '🐶', '🐱', '🕊️', '💫', '🌸'];
+
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('span');
+                    particle.classList.add('particle');
+                    particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = (60 + Math.random() * 40) + '%';
+                    particle.style.animationDuration = (2 + Math.random() * 2) + 's';
+                    particle.style.fontSize = (14 + Math.random() * 14) + 'px';
+                    container.appendChild(particle);
+
+                    // Clean up after animation
+                    setTimeout(() => particle.remove(), 4000);
+                }, i * 150);
+            }
+        }
+
+        function resetForm() {
+            const formContainer = document.querySelector('.container:not(.thank-you-page)');
+            const thankYouPage = document.getElementById('thankYouPage');
+
+            thankYouPage.classList.remove('active');
+            formContainer.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function copyFormLink() {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).then(() => {
+                const btn = document.querySelector('.share-btn.copy-link');
+                const original = btn.innerHTML;
+                btn.innerHTML = '✅ Copied!';
+                setTimeout(() => { btn.innerHTML = original; }, 2000);
+            }).catch(() => {
+                // Fallback
+                prompt('Copy this link:', window.location.href);
+            });
+        }
+    </script>
+</body>
+</html>
